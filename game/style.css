@@ -1,0 +1,1016 @@
+/* Cream stock, sea ink, lamp amber. No external font or image requests. */
+:root {
+  --ink: #193b41;
+  --deep: #102c34;
+  --paper: #ece2c4;
+  --muted: #a7b9ab;
+  --amber: #f4c366;
+  --red: #d87e58;
+  --line: #cbbb8c;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background: var(--deep);
+  color: var(--paper);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+button,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #fff2a0;
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+#world {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#interface,
+#overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#interface {
+  overflow: hidden;
+}
+#overlay:empty {
+  display: none;
+}
+button,
+select,
+.menu,
+.modal {
+  pointer-events: auto;
+}
+.mono,
+.eyebrow,
+.tag,
+.scale,
+.keys,
+.stat,
+.clock,
+.objective,
+.metric,
+button,
+select {
+  font-family: 'Courier New', monospace;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 12px 18px;
+  letter-spacing: .7px;
+  transition: background .15s;
+}
+button:hover {
+  background: #ffe09a;
+}
+button.primary {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+button.dark {
+  background: #26474a;
+  color: var(--paper);
+  border-color: #647c70;
+}
+button.small {
+  padding: 7px 10px;
+  font-size: 10px;
+}
+button.ghost {
+  color: var(--paper);
+  background: transparent;
+  border-color: #aebc9955;
+}
+.topbar {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  right: 22px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #15343ce8;
+  border: 1px solid #a2ad8270;
+  border-top: 3px solid var(--amber);
+  padding: 10px 17px;
+  box-shadow: 0 3px 12px #102c3450;
+}
+.brand {
+  font-size: 24px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+.brand small {
+  display: block;
+  font: 9px 'Courier New', monospace;
+  letter-spacing: 2.6px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.clock {
+  color: var(--amber);
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+}
+.clock small {
+  display: block;
+  font-size: 10px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  color: var(--paper);
+  margin-top: 3px;
+}
+.top-actions {
+  display: flex;
+  gap: 6px;
+}
+.stats {
+  position: absolute;
+  left: 28%;
+  right: 25%;
+  top: 100px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.stat {
+  flex: 1;
+  color: #fff0c9;
+  border-top: 1px solid #e4d8b0a0;
+  text-shadow: 0 2px 4px #16353e;
+  text-align: center;
+}
+.stat span {
+  font-size: 11px;
+  display: block;
+  letter-spacing: 3px;
+  margin: 5px 0;
+}
+.stat strong {
+  font-size: 39px;
+  line-height: 1;
+}
+.stat small {
+  font-size: 10px;
+  padding-left: 4px;
+}
+.panel {
+  background: #ece2c4ed;
+  color: var(--ink);
+  border: 1px solid #f9eed0;
+  box-shadow: 3px 4px 0 #0f2e3540;
+  padding: 13px;
+}
+.panel h3 {
+  font: bold 11px 'Courier New', monospace;
+  letter-spacing: 1.2px;
+  border-bottom: 1px solid #2d51484a;
+  padding-bottom: 9px;
+  margin-bottom: 9px;
+}
+.objectives {
+  position: absolute;
+  top: 105px;
+  left: 22px;
+  width: 233px;
+}
+.sortie-number {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+  color: #557366;
+}
+.objectives h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.objective {
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 8px 0;
+  display: flex;
+  gap: 7px;
+}
+.check {
+  color: #657d59;
+  font-size: 16px;
+  line-height: 1;
+}
+.objective.done {
+  color: #617b62;
+}
+.tiny {
+  font: 10px 'Courier New', monospace;
+  line-height: 1.55;
+}
+.route-note {
+  margin-top: 12px;
+  border-top: 1px solid #6a806657;
+  padding-top: 10px;
+}
+.chart-panel {
+  position: absolute;
+  right: 22px;
+  top: 105px;
+  width: 231px;
+  padding: 11px;
+}
+.chart-panel canvas {
+  display: block;
+  width: 207px;
+  height: 215px;
+}
+.chart-legend {
+  font: 9px 'Courier New', monospace;
+  color: #61705b;
+  margin-top: 5px;
+}
+.fuel-panel {
+  position: absolute;
+  right: 22px;
+  top: 398px;
+  width: 231px;
+}
+.fuel-number {
+  font: bold 29px 'Courier New', monospace;
+}
+.fuel-number small {
+  font-size: 11px;
+}
+.bar {
+  height: 5px;
+  background: #9aa28065;
+  margin: 8px 0;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: #6c855f;
+}
+.reachable {
+  font: bold 10px 'Courier New', monospace;
+  letter-spacing: .5px;
+}
+.damage-panel {
+  position: absolute;
+  left: 22px;
+  top: 409px;
+  width: 194px;
+  background: #15353cda;
+  border: 1px solid #c9d0a65c;
+  padding: 12px;
+}
+.damage-panel h3 {
+  font: 10px 'Courier New', monospace;
+  letter-spacing: 2px;
+  color: var(--amber);
+}
+.damage-line {
+  display: flex;
+  justify-content: space-between;
+  font: 10px 'Courier New', monospace;
+  margin-top: 9px;
+}
+.damage-plane {
+  text-align: center;
+  color: #c8d5b7;
+  font: 23px monospace;
+  margin: 8px 0 2px;
+}
+.flight-flags {
+  position: absolute;
+  bottom: 161px;
+  left: 273px;
+  right: 274px;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+.tag {
+  border: 1px solid #cfcaa080;
+  background: #16353db5;
+  color: #ece4c8;
+  padding: 6px 8px;
+  font-size: 10px;
+}
+.tag.lit {
+  background: #edc775;
+  color: var(--ink);
+}
+.radio {
+  position: absolute;
+  bottom: 75px;
+  left: 22px;
+  right: 22px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #15343cf0;
+  border: 1px solid #b8ba8d80;
+  padding: 10px 16px;
+}
+.portrait {
+  flex: 0 0 43px;
+  height: 43px;
+  border: 1px solid #d5bf7b;
+  border-radius: 50%;
+  background: #c8ad72;
+  position: relative;
+  overflow: hidden;
+}
+.portrait:before {
+  content: '';
+  position: absolute;
+  width: 19px;
+  height: 25px;
+  border-radius: 50% 50% 40% 40%;
+  background: #344c45;
+  left: 11px;
+  top: 7px;
+  box-shadow: 0 23px 0 11px #344c45;
+}
+.portrait:after {
+  content: '';
+  position: absolute;
+  width: 29px;
+  height: 6px;
+  background: #253e3a;
+  left: 6px;
+  top: 8px;
+  transform: rotate(-8deg);
+}
+.radio-copy {
+  font-size: 15px;
+  letter-spacing: .2px;
+}
+.radio-copy small {
+  display: block;
+  font: 9px 'Courier New', monospace;
+  color: var(--amber);
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+}
+.keys {
+  position: absolute;
+  bottom: 38px;
+  left: 22px;
+  right: 22px;
+  font-size: 10px;
+  color: #d7ddc0;
+  display: flex;
+  justify-content: space-between;
+  background: #12343be6;
+  padding: 8px 12px;
+  border-top: 1px solid #859c7f50;
+}
+.scale {
+  color: var(--amber);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.scale-bottom {
+  position: absolute;
+  bottom: 9px;
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+}
+.nav-cue {
+  position: absolute;
+  left: 50%;
+  top: 209px;
+  transform: translateX(-50%);
+  color: #f9e6b7;
+  font: 11px 'Courier New', monospace;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 4px #193b41;
+}
+.threat {
+  position: absolute;
+  top: 295px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 470px;
+  text-align: center;
+  background: #ebd2a5f0;
+  color: var(--ink);
+  padding: 15px;
+  border: 2px solid var(--red);
+  pointer-events: auto;
+}
+.threat h2 {
+  letter-spacing: 3px;
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+.threat p {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.threat button {
+  margin: 0 4px;
+}
+.warning {
+  position: absolute;
+  left: 50%;
+  top: 255px;
+  transform: translateX(-50%);
+  background: #e68a5a;
+  color: #1d3739;
+  padding: 7px 20px;
+  font: bold 15px monospace;
+}
+.cockpit-hud .chart-panel,
+.cockpit-hud .fuel-panel,
+.cockpit-hud .damage-panel {
+  display: none;
+}
+.cockpit-hud .objectives {
+  width: 220px;
+}
+.cockpit-hud .radio {
+  bottom: 73px;
+  left: 24px;
+  right: auto;
+  width: 190px;
+  height: 155px;
+  padding: 10px;
+  display: block;
+}
+.cockpit-hud .radio .portrait {
+  display: none;
+}
+.cockpit-hud .radio-copy {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.cockpit-hud .flight-flags {
+  display: none;
+}
+.menu {
+  position: absolute;
+  inset: 0;
+  padding: 27px 36px 20px;
+  background: linear-gradient(115deg, #112e36f8, #1c454be8);
+  overflow: auto;
+}
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #c2c49a65;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+.menu-header .brand {
+  font-size: 23px;
+}
+.menu-header nav {
+  display: flex;
+  gap: 6px;
+}
+.title-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 35px;
+}
+.title-hero h1 {
+  font-size: clamp(50px, 6.4vw, 82px);
+  line-height: .88;
+  letter-spacing: -3px;
+  margin: 18px 0 12px;
+  color: #f4e4bc;
+}
+.title-hero .subtitle {
+  font-size: 22px;
+  font-style: italic;
+  color: var(--amber);
+  margin-bottom: 17px;
+}
+.mechanic {
+  max-width: 490px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: #d1d8be;
+}
+.billboard {
+  border-top: 1px solid #c2c49a;
+  border-bottom: 1px solid #c2c49a;
+  padding: 14px 0;
+  margin: 19px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+.billboard strong {
+  font: bold 29px 'Courier New', monospace;
+  color: var(--amber);
+  display: block;
+}
+.billboard span {
+  font: 11px 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+.title-chart {
+  background: #dfd8b8;
+  color: var(--ink);
+  padding: 13px;
+  position: relative;
+  border: 1px solid #faf0cb;
+}
+.title-chart h3 {
+  font: bold 12px 'Courier New', monospace;
+  letter-spacing: 2px;
+}
+.title-chart canvas {
+  display: block;
+  width: 100%;
+  height: 238px;
+}
+.title-chart .chart-legend {
+  text-align: center;
+}
+.field-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px 9px;
+  margin-top: 11px;
+  border-top: 1px solid #849074;
+  padding-top: 10px;
+}
+.field-strip span {
+  font: 9px 'Courier New', monospace;
+  padding: 3px 0;
+}
+.first-card {
+  padding: 14px 17px;
+  border-left: 3px solid var(--amber);
+  background: #3451547a;
+  margin-top: 15px;
+}
+.first-card h3 {
+  font-size: 24px;
+  margin: 6px 0;
+}
+.first-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #c6d2b8;
+}
+.first-card button {
+  margin-top: 13px;
+}
+.conditions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+.conditions p {
+  font-size: 12px;
+  color: #cbd4ba;
+  line-height: 1.5;
+}
+.conditions strong {
+  color: var(--amber);
+  font: bold 11px monospace;
+  display: block;
+  margin-bottom: 4px;
+}
+.divert-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #e3d1a3;
+  margin-top: 13px;
+}
+.aircraft-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.aircraft-stamp {
+  border: 1px solid #a8b49155;
+  text-align: center;
+  padding: 7px 4px;
+  background: #234448;
+}
+.aircraft-stamp b {
+  display: block;
+  font: 10px monospace;
+  color: #e9d5a0;
+}
+.aircraft-stamp span {
+  font: 9px monospace;
+  color: #a5b7a5;
+}
+.plane-icon {
+  width: 65px;
+  height: 36px;
+  margin: 0 auto 3px;
+  position: relative;
+}
+.plane-icon:before {
+  content: '';
+  position: absolute;
+  width: 62px;
+  height: 9px;
+  background: var(--amber);
+  left: 1px;
+  top: 10px;
+  clip-path: polygon(5% 30%, 48% 0, 95% 30%, 100% 80%, 0 80%);
+}
+.plane-icon:after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 35px;
+  background: #d9c18a;
+  left: 20px;
+  top: 1px;
+  clip-path: polygon(42% 0, 58% 0, 64% 74%, 100% 85%, 100% 94%, 0 94%, 0 85%, 36% 74%);
+}
+.menu-footer {
+  margin-top: 16px;
+  border-top: 1px solid #a9b59055;
+  padding-top: 10px;
+  font: 10px 'Courier New', monospace;
+  color: #bac9b1;
+  line-height: 1.8;
+}
+.sortie-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.sortie-toolbar h1 {
+  font-size: 34px;
+}
+.sortie-toolbar .clock {
+  font-size: 19px;
+}
+.sortie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+.sortie-card {
+  background: #e7dfc2;
+  color: var(--ink);
+  border: 1px solid #f6eccb;
+  padding: 12px 13px;
+  min-height: 154px;
+  position: relative;
+}
+.sortie-card.locked {
+  background: #aab6a4;
+}
+.sortie-card h3 {
+  font-size: 20px;
+  margin: 7px 0;
+}
+.sortie-card .route {
+  font: 10px monospace;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.sortie-card .meta {
+  font: 10px monospace;
+  line-height: 1.7;
+  border-top: 1px solid #48625450;
+  padding-top: 6px;
+}
+.sortie-card .card-top {
+  font: 9px monospace;
+  display: flex;
+  justify-content: space-between;
+  color: #526c58;
+}
+.sortie-card button {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 7px;
+  font-size: 9px;
+  border-color: #7c8d6e;
+}
+.feat-row {
+  display: flex;
+  gap: 6px;
+  margin: 13px 0 5px;
+}
+.feat-icon {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #97aa8455;
+  color: #aabc9d;
+  background: #2b4c4d;
+  font-size: 21px;
+}
+.feat-icon.earned {
+  color: #ffda82;
+  background: #6a6948;
+  border-color: var(--amber);
+}
+.workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 18px;
+}
+.refit {
+  border: 1px solid #92a17c55;
+  padding: 11px;
+  background: #29494a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.refit h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.refit p {
+  font: 10px monospace;
+  color: #bec9ac;
+}
+.hangar-aircraft {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 15px;
+}
+.hangar-aircraft article {
+  padding: 14px;
+  background: #e7dfc2;
+  color: var(--ink);
+}
+.hangar-aircraft h3 {
+  margin: 6px 0;
+}
+.hangar-aircraft p {
+  font: 11px monospace;
+  line-height: 1.8;
+}
+.hangar-aircraft button {
+  margin-top: 9px;
+}
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 17px;
+}
+.feat-card {
+  border: 1px solid #8c9f7955;
+  background: #2b4a4b;
+  padding: 12px;
+}
+.feat-card h3 {
+  font-size: 15px;
+  margin: 8px 0;
+}
+.feat-card p {
+  font: 10px monospace;
+  color: #c4cdb2;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #0d2b35b8;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+.modal {
+  background: #e8dfc1;
+  color: var(--ink);
+  border: 2px solid #f3d798;
+  padding: 26px 32px;
+  width: min(600px, 90vw);
+  box-shadow: 10px 10px 0 #0c25397a;
+}
+.modal .eyebrow {
+  color: #697956;
+}
+.modal h1 {
+  font-size: 40px;
+  margin: 10px 0;
+}
+.modal h2 {
+  font-size: 25px;
+  margin: 12px 0;
+}
+.modal p {
+  line-height: 1.6;
+  font-size: 15px;
+  margin: 12px 0;
+}
+.modal ul {
+  list-style: none;
+  padding: 0;
+  font: 12px monospace;
+  line-height: 2;
+}
+.modal button {
+  margin: 8px 5px 0 0;
+  border-color: #85916b;
+}
+.modal .scale {
+  color: #67754e;
+  font-size: 10px;
+}
+select {
+  background: #f3eace;
+  border: 1px solid #86976e;
+  color: var(--ink);
+  padding: 10px;
+  margin: 6px;
+  font-size: 12px;
+  max-width: 100%;
+}
+.large-chart {
+  width: min(850px, 92vw);
+}
+.large-chart canvas {
+  width: 100%;
+  height: 440px;
+  background: #e2dabc;
+}
+.score-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  font: 12px monospace;
+  border-block: 1px solid #73876370;
+  padding: 15px 0;
+}
+@media (max-width: 1000px) {
+  .topbar {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    height: 58px;
+    padding: 8px 12px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .clock {
+    font-size: 20px;
+  }
+  .top-actions button {
+    padding: 6px;
+    font-size: 9px;
+  }
+  .objectives {
+    left: 12px;
+    top: 86px;
+    width: 181px;
+    padding: 10px;
+  }
+  .objectives h2 {
+    font-size: 18px;
+  }
+  .objective {
+    font-size: 9px;
+  }
+  .chart-panel {
+    right: 12px;
+    top: 86px;
+    width: 177px;
+  }
+  .chart-panel canvas {
+    width: 153px;
+    height: 175px;
+  }
+  .chart-panel h3 {
+    font-size: 9px;
+  }
+  .chart-legend {
+    font-size: 8px;
+  }
+  .fuel-panel {
+    right: 12px;
+    top: 340px;
+    width: 177px;
+    padding: 10px;
+  }
+  .fuel-number {
+    font-size: 25px;
+  }
+  .reachable {
+    font-size: 8px;
+  }
+  .damage-panel {
+    left: 12px;
+    top: 385px;
+    width: 158px;
+    padding: 10px;
+  }
+  .stats {
+    left: 27%;
+    right: 26%;
+    top: 90px;
+    gap: 6px;
+  }
+  .stat strong {
+    font-size: 30px;
+  }
+  .stat span {
+    font-size: 10px;
+  }
+  .stat small {
+    font-size: 8px;
+  }
+  .radio-copy {
+    font-size: 12px;
+  }
+  .keys {
+    font-size: 8px;
+    left: 12px;
+    right: 12px;
+  }
+  .scale-bottom {
+    font-size: 9px;
+  }
+  .flight-flags {
+    left: 190px;
+    right: 190px;
+  }
+  .tag {
+    font-size: 8px;
+    padding: 4px;
+  }
+  .menu {
+    padding: 20px;
+  }
+  .title-grid {
+    gap: 20px;
+  }
+  .title-hero h1 {
+    font-size: 59px;
+  }
+  .menu-header nav button {
+    padding: 8px;
+    font-size: 10px;
+  }
+  .sortie-card h3 {
+    font-size: 16px;
+  }
+  .sortie-card {
+    padding: 9px;
+  }
+  .feat-icon {
+    width: 26px;
+  }
+}
